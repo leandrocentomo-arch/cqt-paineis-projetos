@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trabalhos Sodexo out-dez</title>
+<meta name="claude:search" content="Relação dos dias de consultoria prestados à Sodexo de outubro a dezembro de 2026, em calendário mês a mês. Cada dia mostra o local do trabalho, se foi remoto ou presencial e a situação de faturamento: nota paga, nota emitida, medição em aprovação, aguardando ordem de compra ou agendado. Inclui totais por situação e a lista das notas fiscais citadas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: relatório de trabalho, claro e sóbrio, para quem confere notas.
+   IDEA: a folha de calendário de escritório, com cada dia carimbado pela situação.
+   PICTURE: três meses em grade de dias úteis, cores pela situação de faturamento.
+   COLOUR and TYPE: branco, tinta azul-marinho, cinco cores de situação; Outfit nos títulos, Inter no texto.
+   LAYOUT: resumo por situação no topo, depois os três meses com a lista de cada um. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1720);--ink:light-dark(#10223a,#e6edf5);--mid:light-dark(#5b6b7f,#9fb0c3);--line:light-dark(#dfe4ea,#263444);--soft:light-dark(#f5f7f9,#16212d);
+--paga:light-dark(#1f7a4d,#5fd39a);--paga-bg:light-dark(#e6f4ec,#123224);
+--emit:light-dark(#1d5fa8,#7db7f2);--emit-bg:light-dark(#e7f0fa,#13283f);
+--med:light-dark(#8a5a00,#f2c46b);--med-bg:light-dark(#fdf3dc,#33270f);
+--oc:light-dark(#b3420e,#ff9c66);--oc-bg:light-dark(#fdebe1,#3a1e10);
+--ag:light-dark(#4b5563,#b6c2cf);--ag-bg:light-dark(#f1f3f5,#1c2733);
+--canc:light-dark(#9aa4ae,#5f6d7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4vw,42px)}h2{font-size:26px;margin-bottom:14px}
+.lead{color:var(--mid);margin:10px 0 0;max-width:70ch}
+.resumo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:26px}
+.st{border:1px solid var(--line);border-radius:3px;padding:14px;height:118px;display:flex;flex-direction:column;justify-content:space-between}
+.st b{font-family:Outfit,sans-serif;font-size:26px;font-weight:600;white-space:nowrap}
+.st span{font-size:13px;color:var(--mid)}
+.st .t{font-size:14px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.mes{margin-top:8px}
+.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.cal .h{font-size:13px;color:var(--mid);font-weight:500;padding:0 4px}
+.d{height:128px;border:1px solid var(--line);border-radius:3px;padding:6px 8px;background:var(--bg);display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.d.fora{background:transparent;border-style:dashed;opacity:.35}
+.d .n{font-size:13px;color:var(--mid);font-weight:600}
+.e{border-radius:3px;padding:3px 6px;font-size:13px;line-height:1.25}
+.e small{display:block;font-size:13px;opacity:.85}
+.paga{background:var(--paga-bg);color:var(--paga)}.emit{background:var(--emit-bg);color:var(--emit)}.med{background:var(--med-bg);color:var(--med)}
+.oc{background:var(--oc-bg);color:var(--oc)}.ag{background:var(--ag-bg);color:var(--ag)}.canc{color:var(--canc);text-decoration:line-through}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14.5px}
+th{font-size:13px;color:var(--mid);font-weight:500;text-align:left;border-bottom:1px solid var(--line);padding:8px}
+td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+td.num,th.num{text-align:right;white-space:nowrap}
+.tag{display:inline-block;border-radius:3px;padding:1px 8px;font-size:13px;font-weight:500;white-space:nowrap}
+.sep{border:0;border-top:1px solid var(--line);margin:0}
+.notas td:first-child{white-space:nowrap;font-weight:600}
+.rod{color:var(--mid);font-size:13px}
+@media(max-width:900px){.resumo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mid)}.stack td:empty{display:none}
+.d{height:118px;padding:4px}.e small{display:none}.e{font-size:12px}.cal{gap:3px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band">
+  <h1>Trabalhos para a Sodexo, outubro a dezembro de 2026</h1>
+  <p class="lead">Cada dia trabalhado ou agendado, com o local, se foi remoto ou presencial e em que pé está o faturamento. Diária de R$ 2.000 nas frentes do SGI e de R$ 3.200 na Tetra Pak (Brazil Region).</p>
+  <div class="resumo" id="resumo"></div>
+</section>
+<hr class="sep">
+<div id="meses"></div>
+<section class="band">
+  <h2>Notas fiscais citadas</h2>
+  <table class="notas stack">
+    <thead><tr><th>Nota</th><th>Trabalho</th><th class="num">Valor</th><th>Situação</th></tr></thead>
+    <tbody id="notas"></tbody>
+  </table>
+  <p class="rod">Situação conferida no portal V360 da Sodexo e nas notas em 08/12/2026. A NFS-e 3 (ISO 27001) foi paga em janeiro e cobre os dias desse projeto. A NFS-e 96 cobriu só passagens e hotel da viagem a Joinville.</p>
+</section>
+<script>
+{
+const ST={
+  paga:{t:'Nota paga',c:'paga'},
+  emit:{t:'Nota emitida, aguardando pagamento',c:'emit'},
+  med:{t:'OC recebida, medição em aprovação',c:'med'},
+  oc:{t:'Aguardando ordem de compra',c:'oc'},
+  ag:{t:'Agendado',c:'ag'},
+  canc:{t:'Cancelado',c:'canc'}
+};
+const L={
+  sgi:'SGI Sede SP',af:'Áreas Funcionais',poa:'Sede Porto Alegre',mac:'Sede Macaé',wh:'Whirlpool Joinville',
+  tp:'Tetra Pak',si:'ISO 27001'
+};
+// [data, local, modo, hd, diária, situação, detalhe]
+const D=[
+ ['2026-10-01','tp','Remoto',.5,3200,'emit','NFS-e 116'],
+ ['2026-10-02','tp','Remoto',.5,3200,'emit','NFS-e 116'],
+ ['2026-10-05','wh','Remoto',1,2000,'paga','NFS-e 105'],
+ ['2026-10-06','wh','Remoto',1,2000,'paga','NFS-e 105'],
+ ['2026-10-07','wh','Remoto',1,2000,'paga','NFS-e 105'],
+ ['2026-10-09','sgi','Remoto',1,2000,'oc','OC pedida à Vanessa em 23/11'],
+ ['2026-10-13','sgi','Remoto',1,2000,'oc','OC pedida à Vanessa em 23/11'],
+ ['2026-10-14','sgi','Remoto',1,2000,'oc','OC pedida à Vanessa em 23/11'],
+ ['2026-10-15','sgi','Remoto',.5,2000,'oc','OC pedida à Vanessa em 23/11'],
+ ['2026-10-15','si','Remoto',.5,0,'paga','Coberto pela NFS-e 3'],
+ ['2026-10-16','sgi','Remoto',1,2000,'oc','OC pedida à Vanessa em 23/11'],
+ ['2026-10-19','poa','Presencial',1,2000,'paga','NFS-e 95'],
+ ['2026-10-20','poa','Presencial',1,2000,'paga','NFS-e 95'],
+ ['2026-10-21','poa','Presencial',1,2000,'paga','NFS-e 95'],
+ ['2026-10-22','poa','Presencial',1,2000,'paga','NFS-e 95'],
+ ['2026-10-23','poa','Presencial',1,2000,'paga','NFS-e 95'],
+ ['2026-10-26','af','Remoto',1,2000,'oc','OC pedida à Vanessa em 23/11'],
+ ['2026-10-27','af','Remoto',1,2000,'oc','OC pedida à Vanessa em 23/11'],
+ ['2026-10-28','af','Remoto',1,2000,'oc','OC pedida à Vanessa em 23/11'],
+ ['2026-10-29','mac','Remoto',1,2000,'emit','NFS-e 114'],
+ ['2026-10-30','mac','Remoto',1,2000,'emit','NFS-e 114'],
+ ['2026-11-03','wh','Presencial',1,2000,'med','OC 4700203930, medição 4921'],
+ ['2026-11-04','wh','Presencial',1,2000,'med','OC 4700203930, medição 4921'],
+ ['2026-11-05','wh','Presencial',1,2000,'med','OC 4700203930, medição 4921'],
+ ['2026-11-06','wh','Presencial',1,2000,'med','OC 4700203930, medição 4921'],
+ ['2026-11-09','poa','Presencial',1,2000,'paga','NFS-e 95'],
+ ['2026-11-10','poa','Presencial',1,2000,'paga','NFS-e 95'],
+ ['2026-11-11','tp','Remoto',1,3200,'emit','NFS-e 116'],
+ ['2026-11-17','tp','Presencial',1,3200,'canc','Cancelado'],
+ ['2026-11-18','tp','Presencial',1,3200,'canc','Cancelado'],
+ ['2026-11-19','tp','Presencial',1,3200,'canc','Cancelado'],
+ ['2026-11-23','sgi','Remoto',1,2000,'oc','OC pedida à Vanessa em 23/11'],
+ ['2026-11-25','sgi','Remoto',1,2000,'oc','OC pedida à Vanessa em 23/11'],
+ ['2026-11-26','sgi','Remoto',1,2000,'oc','OC pedida à Vanessa em 23/11'],
+ ['2026-12-07','sgi','Remoto',1,2000,'oc','OC a pedir à Vanessa'],
+ ['2026-12-08','sgi','Remoto',1,2000,'oc','OC a pedir à Vanessa'],
+ ['2026-12-10','sgi','Remoto',1,2000,'ag','OC a pedir à Vanessa'],
+ ['2026-12-14','tp','Remoto',1,3200,'ag','OC a pedir à Livia'],
+ ['2026-12-15','tp','Presencial',1,3200,'ag','OC a pedir à Livia'],
+ ['2026-12-16','tp','Presencial',1,3200,'ag','OC a pedir à Livia'],
+ ['2026-12-17','tp','Presencial',1,3200,'ag','OC a pedir à Livia'],
+ ['2026-12-18','si','Remoto',1,0,'canc','Cancelado'],
+ ['2026-12-21','si','Remoto',1,0,'canc','Cancelado'],
+ ['2026-12-22','si','Remoto',1,0,'canc','Cancelado']
+];
+const NOTAS=[
+ ['NFS-e 95','Sede Porto Alegre, 19 a 23/10 e 09 e 10/11 (com despesas)','R$ 21.960,37','paga'],
+ ['NFS-e 96','Whirlpool, passagens e hotel da viagem de 02 a 06/11','R$ 3.351,54','paga'],
+ ['NFS-e 105','Whirlpool, 05 a 07/10','R$ 6.000,00','paga'],
+ ['NFS-e 114','Sede Macaé, 29 e 30/10 · vence 28/12/2026','R$ 4.000,00','emit'],
+ ['NFS-e 116','Brazil Region, 01 e 02/10 (meio dia cada) e 11/11 · vence 06/01/2027','R$ 6.400,00','emit'],
+ ['OC 4700203930','Whirlpool, 03 a 06/11 + despesas · medição 4921 com a Mariana','R$ 8.454,51','med']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const hd=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:1});
+const dbr=s=>s.slice(8,10)+'/'+s.slice(5,7);
+const ordem=['paga','emit','med','oc','ag'];
+document.getElementById('resumo').innerHTML=ordem.map(k=>{
+  const r=D.filter(x=>x[5]===k);
+  const h=r.reduce((a,x)=>a+x[3],0),v=r.reduce((a,x)=>a+x[3]*x[4],0);
+  return `<div class="st"><span class="t"><i class="dot" style="background:var(--${ST[k].c})"></i>${ST[k].t}</span><b>${hd(h)} ${h===1?'dia':'dias'}</b><span>${v?brl(v)+' em diárias':'coberto por nota anterior'}</span></div>`;
+}).join('');
+const MES=[['2026-10','Outubro'],['2026-11','Novembro'],['2026-12','Dezembro']];
+document.getElementById('meses').innerHTML=MES.map(([m,nome])=>{
+  const [y,mm]=m.split('-').map(Number);
+  const ult=new Date(y,mm,0).getDate();
+  let cel=[];
+  const pri=new Date(y,mm-1,1).getDay();
+  for(let i=1;i<pri&&pri<6;i++)cel.push('<div class="d fora"></div>');
+  for(let d=1;d<=ult;d++){
+    const w=new Date(y,mm-1,d).getDay(); if(w===0||w===6)continue;
+    const iso=m+'-'+String(d).padStart(2,'0');
+    const it=D.filter(x=>x[0]===iso);
+    cel.push(`<div class="d"><span class="n">${d}</span>${it.map(x=>`<div class="e ${ST[x[5]].c}">${esc(L[x[1]])}${x[3]<1?' · ½':''}<small>${esc(x[2])}</small></div>`).join('')}</div>`);
+  }
+  const rows=D.filter(x=>x[0].startsWith(m));
+  const tot=rows.filter(x=>x[5]!=='canc').reduce((a,x)=>a+x[3],0);
+  return `<section class="band mes"><h2>${nome} · ${hd(tot)} ${tot===1?'dia':'dias'}</h2>
+  <div class="cal"><span class="h">Seg</span><span class="h">Ter</span><span class="h">Qua</span><span class="h">Qui</span><span class="h">Sex</span>${cel.join('')}</div>
+  <table class="stack"><thead><tr><th>Dia</th><th>Local</th><th>Modo</th><th class="num">Diárias</th><th class="num">Valor</th><th>Situação</th><th>Nota ou pedido</th></tr></thead><tbody>
+  ${rows.map(x=>`<tr class="${x[5]==='canc'?'canc':''}"><td>${dbr(x[0])}</td><td>${esc(L[x[1]])}</td><td>${esc(x[2])}</td><td class="num">${hd(x[3])}</td><td class="num">${x[4]?brl(x[3]*x[4]):'—'}</td><td><span class="tag ${ST[x[5]].c}">${ST[x[5]].t}</span></td><td>${esc(x[6])}</td></tr>`).join('')}
+  </tbody></table></section><hr class="sep">`;
+}).join('');
+document.getElementById('notas').innerHTML=NOTAS.map(n=>`<tr><td>${esc(n[0])}</td><td>${esc(n[1])}</td><td class="num">${esc(n[2])}</td><td><span class="tag ${ST[n[3]].c}">${ST[n[3]].t}</span></td></tr>`).join('');
+}
+</script>
+</body>
+</html>
