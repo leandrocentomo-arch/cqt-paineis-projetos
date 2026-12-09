@@ -72,7 +72,7 @@ td.num,th.num{text-align:right;white-space:nowrap}
     <thead><tr><th>Nota</th><th>Trabalho</th><th class="num">Valor</th><th>Situação</th></tr></thead>
     <tbody id="notas"></tbody>
   </table>
-  <p class="rod">Situação conferida no portal V360 da Sodexo e nas notas em 08/12/2026. A NFS-e 3 (ISO 27001) foi paga em janeiro e cobre os dias desse projeto. A NFS-e 96 cobriu só passagens e hotel da viagem a Joinville.</p>
+  <p class="rod">Situação conferida no portal V360 da Sodexo e nas notas em 09/12/2026. A NFS-e 3 (ISO 27001) foi paga em janeiro e cobre os dias desse projeto. A NFS-e 96 cobriu só passagens e hotel da viagem a Joinville.</p>
 </section>
 <script>
 {
@@ -111,10 +111,10 @@ const D=[
  ['2026-10-28','af','Remoto',1,2000,'oc','OC pedida à Vanessa em 23/11'],
  ['2026-10-29','mac','Remoto',1,2000,'emit','NFS-e 114'],
  ['2026-10-30','mac','Remoto',1,2000,'emit','NFS-e 114'],
- ['2026-11-03','wh','Presencial',1,2000,'med','OC 4700203930, medição 4921'],
- ['2026-11-04','wh','Presencial',1,2000,'med','OC 4700203930, medição 4921'],
- ['2026-11-05','wh','Presencial',1,2000,'med','OC 4700203930, medição 4921'],
- ['2026-11-06','wh','Presencial',1,2000,'med','OC 4700203930, medição 4921'],
+ ['2026-11-03','wh','Presencial',1,2000,'emit','NFS-e 121'],
+ ['2026-11-04','wh','Presencial',1,2000,'emit','NFS-e 121'],
+ ['2026-11-05','wh','Presencial',1,2000,'emit','NFS-e 121'],
+ ['2026-11-06','wh','Presencial',1,2000,'emit','NFS-e 121'],
  ['2026-11-09','poa','Presencial',1,2000,'paga','NFS-e 95'],
  ['2026-11-10','poa','Presencial',1,2000,'paga','NFS-e 95'],
  ['2026-11-11','tp','Remoto',1,3200,'emit','NFS-e 116'],
@@ -141,7 +141,7 @@ const NOTAS=[
  ['NFS-e 105','Whirlpool, 05 a 07/10','R$ 6.000,00','paga'],
  ['NFS-e 114','Sede Macaé, 29 e 30/10 · vence 28/12/2026','R$ 4.000,00','emit'],
  ['NFS-e 116','Brazil Region, 01 e 02/10 (meio dia cada) e 11/11 · vence 06/01/2027','R$ 6.400,00','emit'],
- ['OC 4700203930','Whirlpool, 03 a 06/11 + despesas · medição 4921 com a Mariana','R$ 8.454,51','med']
+ ['NFS-e 121','Whirlpool, 03 a 06/11 com despesas locais · vence 13/01/2027','R$ 8.454,51','emit']
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
